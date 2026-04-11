@@ -6,7 +6,7 @@
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
+            font-family: "Times New Roman", Times, serif;
             background-color: #eee;
         }
 
@@ -14,11 +14,25 @@
         .header {
             background-color: blue;
             padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .search-box {
             padding: 5px;
-            width: 200px;
+            width: 170px;
+            border: 1px solid #999;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .search-button {
+            padding: 5px 12px;
+            border: 1px solid #999;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: "Times New Roman", Times, serif;
         }
 
         
@@ -47,7 +61,7 @@
         
         .content {
             flex: 1;
-            background-color: #ddd;
+            background-color: white;
             padding: 20px;
             text-align: center;
         }
@@ -74,6 +88,7 @@
     <!-- Header -->
     <div class="header">
         <input type="text" id="search" class="search-box" placeholder="Search...">
+        <button class="search-button" type="button">Search...</button>
     </div>
 
     <!-- Main Layout -->
@@ -93,7 +108,7 @@
         <div class="content">
             <h1>My Web site</h1>
 
-            <img src="solor.jpg">
+            <img src="img2.jpeg" alt="Website illustration">
 
             <p>
                 As the software industry moves into the second decade of the 21st century,
