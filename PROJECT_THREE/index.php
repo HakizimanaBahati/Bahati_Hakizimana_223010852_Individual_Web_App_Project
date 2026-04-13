@@ -463,10 +463,11 @@ if ($status === 'order-success') {
         <a href="index.php#gallery">Gallery</a>
         <a href="index.php#order">Order</a>
         <a href="index.php#contact">Contact</a>
-        <a class="admin-link" href="dashboard.php">Dashboard</a>
+        <a class="admin-link" href="login.php">Admin</a>
     </div>
 
     <?php if ($message !== ''): ?>
+        
         <div class="notice"><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></div>
     <?php endif; ?>
 
@@ -516,6 +517,13 @@ Welcome to our hotel, where comfort meets elegance and every stay becomes a memo
                 <tr><td>Fish</td><td>FRW5000</td></tr>
                 <tr><td>Drink</td><td>FRW200 </td></tr>
                 <tr><td>Fresh Juice</td><td>FRW 3000</td></tr>
+                <tr><td>Coffee</td><td>FRW 2000</td></tr>
+                <tr><td>French Fries</td><td>FRW 2500</td></tr>
+                <tr><td>Beef Steak</td><td>FRW 2500</td></tr>
+
+
+                
+
             </table>
         </div>
 
