@@ -21,37 +21,42 @@ if ($status === 'order-success') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Management Demo</title>
+    <title>bahati hotel</title>
     <style>
         :root {
-            --bg: #f5efe4;
-            --bg-deep: #e7d3b2;
-            --surface: rgba(255, 250, 243, 0.86);
-            --surface-strong: #fffdf8;
-            --text: #25170f;
-            --muted: #705a49;
-            --brand: #8b4d2f;
-            --brand-strong: #5c2c18;
-            --accent: #d7a24f;
-            --line: rgba(102, 67, 39, 0.14);
-            --shadow: 0 22px 50px rgba(67, 39, 18, 0.14);
-            --radius-xl: 28px;
+            --bg: #eef7ff;
+            --bg-soft: #f7fbff;
+            --surface: rgba(255, 255, 255, 0.95);
+            --surface-strong: #ffffff;
+            --text: #0f3248;
+            --muted: #4f6d82;
+            --primary: #5db7ff;
+            --primary-strong: #1f7ee3;
+            --primary-soft: rgba(93, 183, 255, 0.16);
+            --accent: #63d0ff;
+            --line: rgba(38, 118, 195, 0.16);
+            --shadow: 0 30px 80px rgba(22, 63, 107, 0.12);
+            --radius-xl: 30px;
             --radius-lg: 20px;
             --radius-md: 14px;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             margin: 0;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             color: var(--text);
-            background:
-                radial-gradient(circle at top left, rgba(215, 162, 79, 0.32), transparent 34%),
-                radial-gradient(circle at right 20%, rgba(139, 77, 47, 0.14), transparent 25%),
-                linear-gradient(180deg, #f9f2e7 0%, var(--bg) 54%, #efe2cd 100%);
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(93, 183, 255, 0.22), transparent 28%),
+                radial-gradient(circle at right 20%, rgba(99, 208, 255, 0.14), transparent 18%),
+                linear-gradient(180deg, #f8fbff 0%, var(--bg) 42%, #e8f3ff 100%);
         }
 
         body::before {
@@ -59,12 +64,10 @@ if ($status === 'order-success') {
             position: fixed;
             inset: 0;
             pointer-events: none;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-            background-size: 36px 36px;
-            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 75%);
-            opacity: 0.3;
+            background-image: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4), transparent 18%),
+                radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.25), transparent 16%);
+            opacity: 0.85;
+            z-index: -1;
         }
 
         .nav {
@@ -76,112 +79,131 @@ if ($status === 'order-success') {
             flex-wrap: wrap;
             align-items: center;
             padding: 18px 24px;
-            backdrop-filter: blur(18px);
-            background: rgba(38, 22, 12, 0.82);
-            border-bottom: 1px solid rgba(255, 236, 211, 0.14);
+            margin: 0 auto;
+            max-width: 1180px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(93, 183, 255, 0.18);
+            border-radius: 999px;
+            box-shadow: 0 18px 36px rgba(35, 84, 128, 0.08);
+            backdrop-filter: blur(20px);
         }
 
         .nav a {
-            color: #fff8f0;
+            color: var(--text);
             text-decoration: none;
-            padding: 10px 14px;
+            padding: 10px 16px;
             border-radius: 999px;
-            transition: background 0.25s ease, transform 0.25s ease;
+            transition: transform 0.22s ease, color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
         }
 
-        .nav a:hover {
-            background: rgba(255, 255, 255, 0.12);
-            transform: translateY(-1px);
+        .nav a:hover,
+        .nav a:focus-visible {
+            background: rgba(93, 183, 255, 0.14);
+            color: var(--primary-strong);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(31, 126, 208, 0.12);
         }
 
         .admin-link {
             margin-left: auto;
-            background: linear-gradient(135deg, var(--accent), #f0c97c);
-            color: var(--brand-strong) !important;
-            font-weight: 700;
+            color: #fff !important;
+            background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+            box-shadow: 0 12px 24px rgba(31, 126, 208, 0.2);
         }
 
         .notice {
             margin: 22px auto 0;
             max-width: 1120px;
-            padding: 14px 18px;
+            padding: 16px 20px;
             border-radius: 999px;
-            color: #214528;
-            background: rgba(233, 247, 236, 0.92);
-            border: 1px solid rgba(38, 119, 58, 0.14);
-            box-shadow: 0 10px 25px rgba(33, 69, 40, 0.08);
+            color: #0f4c70;
+            background: rgba(99, 208, 255, 0.18);
+            border: 1px solid rgba(93, 183, 255, 0.24);
+            box-shadow: 0 14px 30px rgba(33, 92, 140, 0.08);
+            font-weight: 600;
         }
 
         .hero {
-            padding: 72px 20px 36px;
+            padding: 72px 18px 36px;
         }
 
         .container {
-            width: min(1120px, calc(100% - 32px));
+            width: min(1180px, calc(100% - 36px));
             margin: 0 auto;
         }
 
         .hero-panel {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
-            gap: 34px;
+            gap: 36px;
             align-items: center;
-            padding: 34px;
+            padding: 40px;
             border-radius: var(--radius-xl);
-            background:
-                linear-gradient(135deg, rgba(255, 248, 236, 0.96), rgba(255, 243, 223, 0.82)),
-                linear-gradient(135deg, rgba(139, 77, 47, 0.08), transparent);
-            border: 1px solid rgba(139, 77, 47, 0.14);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(235, 246, 255, 0.95));
+            border: 1px solid rgba(93, 183, 255, 0.22);
             box-shadow: var(--shadow);
             overflow: hidden;
         }
 
+        .hero-panel:hover {
+            transform: translateY(-1px);
+            transition: transform 0.25s ease;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 1;
+        }
+
         .hero-copy h1 {
-            margin: 0 0 12px;
-            font-size: clamp(2.5rem, 6vw, 4.8rem);
-            line-height: 0.95;
+            margin: 0 0 14px;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            line-height: 1;
             letter-spacing: -0.04em;
+            color: #0d2a46;
         }
 
         .hero-copy p {
             max-width: 560px;
-            margin: 0 0 18px;
-            font-size: 1.08rem;
+            margin: 0 0 20px;
+            font-size: 1.05rem;
             line-height: 1.8;
             color: var(--muted);
         }
 
         .eyebrow {
-            display: inline-block;
-            margin-bottom: 16px;
-            padding: 8px 14px;
+            display: inline-flex;
+            margin-bottom: 18px;
+            padding: 10px 16px;
             border-radius: 999px;
             font-size: 0.78rem;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            background: rgba(139, 77, 47, 0.08);
-            color: var(--brand);
+            background: rgba(93, 183, 255, 0.18);
+            color: var(--primary-strong);
+            font-weight: 700;
         }
 
         .hero-stats {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 24px;
+            gap: 16px;
+            margin-top: 28px;
         }
 
         .hero-stats div {
-            min-width: 132px;
-            padding: 14px 16px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid var(--line);
+            min-width: 140px;
+            padding: 18px 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(93, 183, 255, 0.18);
+            box-shadow: 0 12px 30px rgba(25, 77, 117, 0.06);
         }
 
         .hero-stats strong {
             display: block;
-            font-size: 1.35rem;
-            color: var(--brand-strong);
+            font-size: 1.45rem;
+            color: var(--primary-strong);
         }
 
         .hero-stats span {
@@ -191,17 +213,19 @@ if ($status === 'order-success') {
 
         .hero-image {
             position: relative;
-            min-height: 360px;
+            min-height: 380px;
+            overflow: hidden;
+            border-radius: 28px;
         }
 
         .hero-image::before {
             content: "";
             position: absolute;
-            inset: auto auto 18px -14px;
-            width: 120px;
-            height: 120px;
+            inset: auto auto 14px -14px;
+            width: 130px;
+            height: 130px;
             border-radius: 28px;
-            background: linear-gradient(135deg, rgba(139, 77, 47, 0.95), rgba(215, 162, 79, 0.85));
+            background: radial-gradient(circle, rgba(99, 208, 255, 0.9), rgba(93, 183, 255, 0.2));
             z-index: 0;
         }
 
@@ -210,32 +234,46 @@ if ($status === 'order-success') {
             z-index: 1;
             width: 100%;
             height: 100%;
-            min-height: 360px;
+            min-height: 380px;
             object-fit: cover;
             border-radius: 24px;
-            box-shadow: 0 24px 50px rgba(68, 39, 19, 0.25);
+            box-shadow: 0 32px 64px rgba(19, 57, 94, 0.18);
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.03) rotate(0.2deg);
+            filter: saturate(1.08);
         }
 
         .content-grid {
             display: grid;
             grid-template-columns: repeat(12, 1fr);
-            gap: 20px;
-            padding-bottom: 40px;
+            gap: 22px;
+            padding-bottom: 42px;
         }
 
         .section {
-            padding: 26px;
+            padding: 28px;
             border-radius: var(--radius-lg);
             background: var(--surface);
-            border: 1px solid rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(93, 183, 255, 0.16);
             box-shadow: var(--shadow);
             backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            border-color: rgba(93, 183, 255, 0.24);
+            box-shadow: 0 32px 70px rgba(22, 63, 107, 0.13);
         }
 
         .section h2 {
             margin-top: 0;
             margin-bottom: 14px;
-            font-size: 1.9rem;
+            font-size: 1.95rem;
+            color: #0f3248;
         }
 
         .section p {
@@ -251,13 +289,13 @@ if ($status === 'order-success') {
         table {
             width: 100%;
             border-collapse: separate;
-            border-spacing: 0 10px;
+            border-spacing: 0 12px;
         }
 
         th {
-            padding: 0 14px 10px;
+            padding: 0 14px 12px;
             text-align: left;
-            color: var(--brand);
+            color: var(--primary-strong);
             font-size: 0.88rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -266,18 +304,19 @@ if ($status === 'order-success') {
         td {
             padding: 16px 14px;
             text-align: left;
-            background: rgba(255, 255, 255, 0.88);
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
+            background: rgba(238, 247, 255, 0.96);
+            border-top: 1px solid rgba(93, 183, 255, 0.12);
+            border-bottom: 1px solid rgba(93, 183, 255, 0.12);
+            color: var(--text);
         }
 
         td:first-child {
-            border-left: 1px solid var(--line);
+            border-left: 1px solid rgba(93, 183, 255, 0.12);
             border-radius: 14px 0 0 14px;
         }
 
         td:last-child {
-            border-right: 1px solid var(--line);
+            border-right: 1px solid rgba(93, 183, 255, 0.12);
             border-radius: 0 14px 14px 0;
         }
 
@@ -290,9 +329,9 @@ if ($status === 'order-success') {
         .gallery a {
             display: block;
             overflow: hidden;
-            border-radius: 18px;
+            border-radius: 22px;
             position: relative;
-            box-shadow: 0 18px 30px rgba(70, 37, 16, 0.16);
+            box-shadow: 0 20px 42px rgba(19, 57, 94, 0.12);
         }
 
         .gallery a::after {
@@ -300,9 +339,9 @@ if ($status === 'order-success') {
             position: absolute;
             left: 14px;
             bottom: 14px;
-            padding: 8px 12px;
+            padding: 10px 14px;
             border-radius: 999px;
-            background: rgba(24, 16, 11, 0.7);
+            background: rgba(17, 82, 143, 0.82);
             color: #fff;
             font-size: 0.78rem;
             letter-spacing: 0.04em;
@@ -313,12 +352,12 @@ if ($status === 'order-success') {
             height: 210px;
             object-fit: cover;
             display: block;
-            transition: transform 0.4s ease, filter 0.4s ease;
+            transition: transform 0.45s ease, filter 0.45s ease;
         }
 
         .gallery a:hover img {
             transform: scale(1.08);
-            filter: saturate(1.1);
+            filter: saturate(1.08) brightness(1.02);
         }
 
         form {
@@ -329,9 +368,9 @@ if ($status === 'order-success') {
         input, select, textarea {
             width: 100%;
             padding: 14px 16px;
-            border-radius: 14px;
-            border: 1px solid rgba(108, 67, 40, 0.16);
-            background: rgba(255, 255, 255, 0.92);
+            border-radius: 16px;
+            border: 1px solid rgba(93, 183, 255, 0.2);
+            background: rgba(255, 255, 255, 0.96);
             color: var(--text);
             font: inherit;
             outline: none;
@@ -339,39 +378,40 @@ if ($status === 'order-success') {
         }
 
         input:focus, select:focus, textarea:focus {
-            border-color: rgba(139, 77, 47, 0.65);
-            box-shadow: 0 0 0 4px rgba(215, 162, 79, 0.22);
+            border-color: rgba(31, 126, 208, 0.5);
+            box-shadow: 0 0 0 4px rgba(93, 183, 255, 0.18);
             transform: translateY(-1px);
         }
 
         textarea {
-            min-height: 130px;
+            min-height: 140px;
             resize: vertical;
         }
 
         button {
-            padding: 14px 18px;
+            padding: 14px 20px;
             border: 0;
             border-radius: 999px;
-            background: linear-gradient(135deg, var(--brand), var(--brand-strong));
-            color: #fff7ef;
+            background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+            color: #ffffff;
             font: inherit;
             font-weight: 700;
             letter-spacing: 0.04em;
             cursor: pointer;
-            box-shadow: 0 14px 28px rgba(92, 44, 24, 0.26);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 18px 34px rgba(31, 126, 208, 0.24);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
         }
 
         button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 18px 34px rgba(92, 44, 24, 0.3);
+            box-shadow: 0 20px 40px rgba(31, 126, 208, 0.3);
+            background: linear-gradient(135deg, #43a2ff, #1b6ed9);
         }
 
         @media (max-width: 900px) {
             .hero-panel {
                 grid-template-columns: 1fr;
-                padding: 24px;
+                padding: 28px;
             }
 
             .about-card,
@@ -435,7 +475,7 @@ if ($status === 'order-success') {
             <div class="hero-panel">
                 <div class="hero-copy">
                     <span class="eyebrow">Luxury Stay and Dining</span>
-                    <h1>Welcome to Our Hotel</h1>
+                    <h1>Welcome to Bahati hotel </h1>
                     <p>Enjoy refined comfort, signature meals, and a warm atmosphere designed to turn every visit into a memorable experience.</p>
                     <div class="hero-stats">
                         <div>
@@ -463,16 +503,19 @@ if ($status === 'order-success') {
         <div class="content-grid">
         <div class="section about-card" id="about">
             <h2>About Us</h2>
-            <p>We provide quality food and comfortable accommodation for our guests.</p>
+            <p>We provide quality food and comfortable accommodation for our guests.
+Welcome to our hotel, where comfort meets elegance and every stay becomes a memorable experience. Nestled in a serene and inviting environment, our hotel is designed to offer both relaxation and luxury to every guest. From beautifully furnished rooms to exceptional customer service, we take pride in creating a warm and welcoming atmosphere that feels like a home away from home. Whether you are visiting for business or leisure, our modern facilities, delicious cuisine, and dedicated staff ensure that your needs are met with care and professionalism. At our hotel, we don’t just provide a place to stay we create moments you’ll cherish.
+
+            </p>
         </div>
 
         <div class="section menu-card" id="menu">
             <h2>Menu</h2>
             <table>
                 <tr><th>Item</th><th>Price</th></tr>
-                <tr><td>Fish</td><td>$10</td></tr>
-                <tr><td>Drink</td><td>$5</td></tr>
-                <tr><td>Fresh Juice</td><td>$7</td></tr>
+                <tr><td>Fish</td><td>FRW5000</td></tr>
+                <tr><td>Drink</td><td>FRW200 </td></tr>
+                <tr><td>Fresh Juice</td><td>FRW 3000</td></tr>
             </table>
         </div>
 
