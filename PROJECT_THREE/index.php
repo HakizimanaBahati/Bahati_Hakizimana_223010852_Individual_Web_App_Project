@@ -463,7 +463,7 @@ if ($status === 'order-success') {
         <a href="index.php#gallery">Gallery</a>
         <a href="index.php#order">Order</a>
         <a href="index.php#contact">Contact</a>
-        <a class="admin-link" href="login.php">Admin</a>
+        <a class="admin-link" href="dashboard.php">Dashboard</a>
     </div>
 
     <?php if ($message !== ''): ?>
